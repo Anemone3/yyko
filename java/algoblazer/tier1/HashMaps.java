@@ -3,9 +3,14 @@
     @codewars ref: https://algoblazer.com/learn/category/hash-maps
 */
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class HashMaps {
 
@@ -46,5 +51,34 @@ public class HashMaps {
         Arrays.sort(c2);
 
         return Arrays.compare(c1, c2) == 0;
+    }
+
+    public String[] mostIndebted(String[] borrowers, String[] lenders, int[] amounts) {
+        Map<String, Long> m = new HashMap<>();
+
+        for (int i = 0; i < borrowers.length; i++) {
+            long dinero = amounts[i];
+            m.merge(borrowers[i], -dinero, Long::sum);
+            m.merge(lenders[i], dinero, Long::sum);
+        }
+
+        List<String> result = new ArrayList<>();
+        long minimum = Long.MAX_VALUE;
+
+        for (Map.Entry<String, Long> entry : m.entrySet()) {
+            long balance = entry.getValue();
+
+            if (balance < minimum) {
+                minimum = balance;
+                result.clear();
+            }
+
+            if (balance == minimum) {
+                result.add(entry.getKey());
+            }
+        }
+        Collections.sort(result);
+
+        return result.toArray(new String[0]);
     }
 }
