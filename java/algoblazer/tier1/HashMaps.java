@@ -80,4 +80,17 @@ public class HashMaps {
 
         return result.toArray(new String[0]);
     }
+
+    public static int countEqualPairs(int[] nums) {
+        Map<Integer, Integer> map = new HashMap<>();
+        int count = 0;
+
+        for (int n : nums) {
+            int frequency = map.getOrDefault(n, 0);
+            count += frequency;
+            map.put(n, frequency + 1);
+        }
+
+        return count;
+    }
 }
