@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 public class HashMaps {
 
@@ -92,5 +93,32 @@ public class HashMaps {
         }
 
         return count;
+    }
+
+    public int[] topKByFrequency(int[] nums, int k) {
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int element = nums[i];
+            map.merge(element, 1, Integer::sum);
+        }
+
+        List<Map.Entry<Integer, Integer>> entries = new ArrayList<>(map.entrySet());
+
+        entries.sort((a, b) -> {
+            if (a.getValue().equals(b.getValue())) {
+                return Integer.compare(b.getKey(), a.getKey());
+            }
+
+            return Integer.compare(b.getValue(), a.getValue());
+        });
+
+        int[] result = new int[k];
+
+        for (int i = 0; i < k; i++) {
+            result[i] = entries.get(i).getKey();
+        }
+
+        return result;
     }
 }
