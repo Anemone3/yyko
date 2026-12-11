@@ -8,9 +8,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
 public class HashMaps {
 
@@ -120,5 +120,22 @@ public class HashMaps {
         }
 
         return result;
+    }
+
+    public int[][] anagramIndexGroups(String[] words) {
+        Map<String, ArrayList<Integer>> map = new LinkedHashMap<>();
+
+        for (int i = 0; i < words.length; i++) {
+            String[] word = words[i].split("");
+            Arrays.sort(word);
+            String key = String.join("", word);
+            map.computeIfAbsent(key, k -> new ArrayList<>()).add(i);
+        }
+
+        return map.values().stream()
+                .map(list -> list.stream()
+                        .mapToInt(Integer::intValue)
+                        .toArray())
+                .toArray(int[][]::new);
     }
 }
