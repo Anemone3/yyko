@@ -32,4 +32,81 @@ public class StacksAndQueues {
 
         return stack.isEmpty();
     }
+
+    public String reduceString(String s) {
+        if (s.length() <= 1) {
+            return s;
+        }
+        char[] ch = s.toCharArray();
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < ch.length; i++) {
+            char current = ch[i];
+
+            if (stack.isEmpty()) {
+                stack.push(current);
+                continue;
+            }
+            char eltope = stack.peek();
+            int n = Math.abs(eltope - current);
+
+            if (!(n == 1 || n == 25)) {
+                stack.push(current);
+            } else {
+                stack.pop();
+            }
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        while (!stack.isEmpty()) {
+            sb.append(stack.removeLast());
+        }
+
+        return sb.toString();
+    }
+
+    public int totalAfterOperations(String[] operations) {
+        /*
+         * Recibo operaciones, almacenare en una pila cada valor recibido, pero si es
+         * C -> remuevo , D -> Sumo los 2 ultimos valores y agrego a la Pila.
+         * _ -> Agrego el valor obtenido de operations
+         * Al final el resultado de la lista se tendra que hacer una suma completa
+         */
+
+        Deque<Integer> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < operations.length; i++) {
+            switch (operations[i]) {
+                case "C":
+                    if (!stack.isEmpty()) {
+                        stack.pop();
+                    }
+                    break;
+
+                case "+":
+                    if (stack.size() >= 2) {
+                        int temp = stack.pop();
+                        int peek = stack.peek();
+                        int val = temp + peek;
+
+                        stack.push(temp);
+                        stack.push(val);
+                    }
+                    break;
+                case "D":
+                    if (!stack.isEmpty()) {
+                        int peek = stack.peek();
+                        int val = 2 * peek;
+                        stack.push(val);
+                    }
+                    break;
+                default:
+                    int res = Integer.parseInt(operations[i]);
+                    stack.push(res);
+                    break;
+            }
+        }
+        return stack.stream().reduce(0, (acc, value) -> acc + value);
+    }
 }
