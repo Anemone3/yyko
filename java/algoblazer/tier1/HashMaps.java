@@ -6,11 +6,16 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import javax.print.attribute.HashAttributeSet;
 
 public class HashMaps {
 
@@ -137,5 +142,70 @@ public class HashMaps {
                         .mapToInt(Integer::intValue)
                         .toArray())
                 .toArray(int[][]::new);
+    }
+
+    public int bestDigitSumPair(int[] nums) {
+
+        var map = new HashMap<Integer, List<Integer>>();
+
+        for (int i = 0; i < nums.length; i++) {
+            String element = String.valueOf(nums[i]);
+
+            int sum = Arrays.stream(element.split(""))
+                    .mapToInt(Integer::parseInt)
+                    .sum();
+            map.computeIfAbsent(sum, k -> new ArrayList<>()).add(nums[i]);
+        }
+
+        int currentMax = -1;
+        for (var list : map.values()) {
+            if (list.size() < 2)
+                continue;
+            list.sort(Comparator.reverseOrder());
+            int sum = 0;
+            for (int i = 0; i < list.size(); i++) {
+                if (i < 2) {
+                    sum += list.get(i);
+                }
+            }
+            currentMax = Math.max(sum, currentMax);
+        }
+        return currentMax;
+    }
+
+    public int longestConsecutiveRun(int[] nums) {
+        Set<Integer> set = new HashSet<>();
+
+        for (int num : nums) {
+            set.add(num);
+        }
+
+        int max = 0;
+
+        for (int num : set) {
+            // Aqui reviso si el numero es consecutivo o inicia
+            // ejemplo [ 1, 2, 3] -> el 1 seria el inicio para entrar en el while
+            // el 2 y 3 -> se skipean, para evitar iterar porque ya hemos contado con el
+            // numero inicial
+            // [1,2,3,50,51]
+            // -> entran aqui [ 1, 50]
+            if (set.contains(num - 1)) {
+                continue;
+            }
+
+            // despues de encontrar el numero de INICIO, recorrere todo.
+            int current = num;
+            int count = 1;
+            // ire contando cada vez que encuentre un positivo y exista en el set hasta el
+            // final del consecutivo
+            while (set.contains(current + 1)) {
+                current++;
+                count++;
+            }
+
+            max = Math.max(max, count);
+        }
+
+        return max;
     }
 }
