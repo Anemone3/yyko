@@ -109,4 +109,53 @@ public class StacksAndQueues {
         }
         return stack.stream().reduce(0, (acc, value) -> acc + value);
     }
+
+    public int evaluateTokens(String[] tokens) {
+        Deque<Integer> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < tokens.length; i++) {
+            String element = tokens[i];
+
+            switch (element) {
+                case "+" -> {
+                    if (stack.size() >= 2) {
+                        int last = stack.pop();
+                        int peek = stack.pop();
+                        int value = peek + last;
+                        stack.push(value);
+                    }
+                }
+                case "-" -> {
+                    if (stack.size() >= 2) {
+                        int last = stack.pop();
+                        int peek = stack.pop();
+                        int value = peek - last;
+                        stack.push(value);
+                    }
+                }
+                case "*" -> {
+                    if (stack.size() >= 2) {
+                        int last = stack.pop();
+                        int peek = stack.pop();
+                        int value = peek * last;
+                        stack.push(value);
+                    }
+                }
+                case "/" -> {
+                    if (stack.size() >= 2) {
+                        int last = stack.pop();
+                        int peek = stack.pop();
+
+                        int value = peek / last;
+                        stack.push(value);
+                    }
+                }
+                default -> {
+                    int res = Integer.parseInt(element);
+                    stack.push(res);
+                }
+            }
+        }
+        return stack.pop();
+    }
 }
