@@ -6,6 +6,7 @@
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
+import java.util.function.Function;
 
 public class StacksAndQueues {
     public boolean isValidParentheses(String s) {
@@ -157,5 +158,40 @@ public class StacksAndQueues {
             }
         }
         return stack.pop();
+    }
+
+    public String finalString(String[] commands) {
+
+        record Keys(int action, String value) {
+        }
+        Function<String, Keys> getType = (value) -> {
+            if (value.startsWith("type")) {
+                return new Keys(0, value.substring(4).strip());
+            }
+            return new Keys(1, value);
+        };
+
+        Deque<String> stack = new ArrayDeque<>();
+        Deque<String> history = new ArrayDeque<>();
+        for (int i = 0; i < commands.length; i++) {
+            Keys val = getType.apply(commands[i]);
+            switch (val.action()) {
+                case 0 -> {
+                    String letter = val.value();
+                    stack.push(letter);
+                    history.clear();
+                }
+                case 1 -> {
+                    if (val.value().equals("undo") && !stack.isEmpty()) {
+                        history.push(stack.pop());
+                    }
+
+                    if (val.value().equals("redo") && !history.isEmpty()) {
+                        stack.push(history.pop());
+                    }
+                }
+            }
+        }
+        return String.join("", stack.reversed());
     }
 }
