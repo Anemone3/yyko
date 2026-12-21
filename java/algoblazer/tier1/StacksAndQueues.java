@@ -6,6 +6,7 @@
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
+import java.util.Queue;
 import java.util.function.Function;
 
 public class StacksAndQueues {
@@ -193,5 +194,23 @@ public class StacksAndQueues {
             }
         }
         return String.join("", stack.reversed());
+    }
+
+    public int[] removalOrder(int n) {
+        Queue<Integer> queue = new ArrayDeque<>();
+        int[] result = new int[n];
+
+        for (int i = 1; i <= n; i++) {
+            queue.offer(i);
+        }
+
+        int index = 0;
+
+        while (!queue.isEmpty()) {
+            queue.offer(queue.poll());
+            result[index++] = queue.poll();
+        }
+
+        return result;
     }
 }
