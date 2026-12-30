@@ -161,6 +161,7 @@ public class StacksAndQueues {
         return stack.pop();
     }
 
+<<<<<<< HEAD
     public String finalString(String[] commands) {
 
         record Keys(int action, String value) {
@@ -212,5 +213,50 @@ public class StacksAndQueues {
         }
 
         return result;
+=======
+    public String expandRepeats(String s) {
+        /*
+         * Debo usar Pila
+         * Empezare desde el final y encontrar [, para iniciar alli mi recursion
+         * 
+         */
+        Deque<String> stack = new ArrayDeque<>();
+
+        for (int i = s.length() - 1; i >= 0; i--) {
+            char element = s.charAt(i);
+            if (element == '[') {
+                StringBuilder sb = new StringBuilder();
+
+                while (!stack.isEmpty() && !stack.peek().equals("]")) {
+                    sb.append(stack.pop());
+                }
+
+                stack.pop();
+
+                int end = i;
+
+                while (i > 0 && Character.isDigit(s.charAt(i - 1))) {
+                    i--;
+                }
+                int number = Integer.parseInt(s.substring(i, end));
+
+                stack.push(sb.toString().repeat(number));
+            } else {
+                stack.push(String.valueOf(element));
+            }
+        }
+        StringBuilder result = new StringBuilder();
+
+        while (!stack.isEmpty()) {
+            result.append(stack.pop());
+        }
+
+        return result.toString();
+    }
+
+    public String survivingLabel(String order) {
+        // Your code here
+        return "";
+>>>>>>> f56668a (..a)
     }
 }
